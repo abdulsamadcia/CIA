@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>CIA COMMAND</title>
+    <style>
+        body { background: black; color: #00FF00; font-family: monospace; animation: glitch 0.2s infinite; padding: 20px; }
+        @keyframes glitch { 0% { opacity: 0.95; } 50% { opacity: 0.85; } 100% { opacity: 0.95; } }
+        .page { display: none; } .active { display: block; }
+        button { background: black; color: #00FF00; border: 1px solid #00FF00; padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="home" class="page active">
+        <h1>أهلاً بك في قطاع CIA</h1>
+        <button onclick="showPage('ranks')">قائمة الرتب</button>
+        <button onclick="checkPass('secret', 'CIACOMMAND')">الصندوق السري</button>
+        <button onclick="checkPass('control', 'CIAABDULSAMAD')">لوحة التحكم</button>
+    </div>
+    <div id="ranks" class="page">
+        <h2>قائمة الرتب</h2>
+        <ul>
+            <li>DIRECTOR OF CIA: ABDULSAMAD</li>
+            <li>DEPUTY DIRECTOR OF CIA: ABDULLAH ALMUHANNA</li>
+            <li>DIRECTOR OF OPERATIONS: WILLIAM AFTEN</li>
+        </ul>
+        <button onclick="showPage('home')">العودة</button>
+    </div>
+    <div id="secret-box" class="page"><h2>الصندوق السري: محتوى محمي</h2><button onclick="showPage('home')">العودة</button></div>
+    <div id="control-panel" class="page"><h2>لوحة التحكم: صلاحيات المدير</h2><button onclick="showPage('home')">العودة</button></div>
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+        function checkPass(id, pass) {
+            let input = prompt("ادخل الرمز:");
+            if (input === pass) { showPage(id); } else { alert("رمز خاطئ!"); }
+        }
+    </script>
+</body>
+</html>
